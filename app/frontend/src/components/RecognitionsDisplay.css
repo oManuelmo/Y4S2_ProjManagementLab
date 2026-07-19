@@ -1,0 +1,206 @@
+/* ==========================================
+   RecognitionsDisplay — Premium UI
+   ========================================== */
+
+.recognitions-display {
+    margin-top: 24px;
+}
+
+/* Header row */
+.recognitions-header-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.recognitions-header-display h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #025e47;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Expand / collapse toggle */
+.rd-expand-btn {
+    background: none;
+    border: 1.5px solid #d1d5db;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #6b7280;
+    transition: all 0.2s;
+}
+
+.rd-expand-btn:hover {
+    border-color: #00a279;
+    color: #00a279;
+    background: #f0fdf9;
+}
+
+.rd-expand-btn.expanded {
+    border-color: #00a279;
+    color: #00a279;
+    background: #f0fdf9;
+}
+
+.rd-chevron {
+    transition: transform 0.25s ease;
+    display: flex;
+}
+
+.rd-chevron.open {
+    transform: rotate(180deg);
+}
+
+/* Loading */
+.recognitions-loading {
+    color: #6b7280;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 16px;
+}
+
+/* ── Expanded list ──────────────────────────────────────────── */
+.recognitions-list-display {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rd-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 16px 18px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.rd-item:hover {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    border-color: #d1d5db;
+}
+
+.rd-item-icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #f0fdf9;
+    border: 1px solid #b2dfd4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rd-item-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.rd-item-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #1f2937;
+    margin-bottom: 2px;
+}
+
+.rd-item-desc {
+    font-size: 0.85rem;
+    color: #6b7280;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.rd-item-file {
+    margin-top: 6px;
+}
+
+.rd-item-file a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #00a279;
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #f0fdf9;
+    border: 1px solid #b2dfd4;
+    transition: all 0.2s;
+}
+
+.rd-item-file a:hover {
+    background: #dcfce7;
+    border-color: #00a279;
+}
+
+/* ── Compact badge view (collapsed) ──────────────────────── */
+.recognitions-compact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.rd-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: #f0fdf9;
+    color: #025e47;
+    border: 1px solid #b2dfd4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 220px;
+    transition: all 0.15s;
+}
+
+.rd-badge:hover {
+    background: #dcfce7;
+}
+
+.rd-badge.more {
+    background: #00a279;
+    color: #fff;
+    border-color: #00a279;
+    cursor: pointer;
+}
+
+.rd-badge.more:hover {
+    background: #00886a;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .rd-item {
+        padding: 12px 14px;
+    }
+
+    .rd-item-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .rd-badge {
+        max-width: 160px;
+        font-size: 0.78rem;
+    }
+}

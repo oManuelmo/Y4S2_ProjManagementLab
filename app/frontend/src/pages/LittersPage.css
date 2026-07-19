@@ -1,0 +1,227 @@
+.litters-page {
+    background-color: #eef5f5;
+    min-height: calc(100vh - 70px);
+    padding: 3rem 2rem;
+}
+
+.litters-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.litters-header {
+    border-left: 5px solid #00a279;
+    padding-left: 10px;
+    color: #025e47;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ── Search bar (inside filters card) ──────────────────────── */
+.litters-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafa;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 11px 14px;
+    margin-bottom: 1.2rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.litters-search-bar:focus-within {
+    border-color: #00a279;
+    box-shadow: 0 0 0 2.5px rgba(0, 162, 121, 0.12);
+    background: #fff;
+}
+
+.litters-search-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 0.95rem;
+    color: #333;
+    background: transparent;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.litters-search-bar input::placeholder {
+    color: #999;
+}
+
+.litters-search-clear {
+    background: none;
+    border: none;
+    color: #999;
+    font-size: 0.95rem;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+    line-height: 1;
+    transition: color 0.15s, background 0.15s;
+}
+
+.litters-search-clear:hover {
+    color: #333;
+    background: #eef5f5;
+}
+
+.litters-filters {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+}
+
+.litters-filters h2 {
+    color: #025e47;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+}
+
+.filter-row {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.filter-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-group label {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.filter-group select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-family: 'Open Sans', sans-serif;
+    color: #333;
+}
+
+.color-filters {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.color-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.color-btn.active {
+    background: #00a279;
+    color: white;
+    border-color: #00a279;
+}
+
+.color-circle {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.results-header {
+    color: #025e47;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+}
+
+.litters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.pet-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+    cursor: pointer;
+    text-align: center;
+    padding: 20px;
+}
+
+.pet-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.pet-image-placeholder {
+    width: 100%;
+    height: 180px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.pet-image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pet-card h3 {
+    color: #025e47;
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+}
+
+.pet-card .breed {
+    color: #555;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.pet-card .details {
+    color: #666;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+}
+
+.pet-card .location {
+    color: #777;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+.pet-tags {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.pet-tag {
+    background: #eef5f5;
+    color: #555;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}

@@ -1,0 +1,221 @@
+/* ==========================================
+   BreederAdoptionRequestsPage — Premium UI Redesign
+   ========================================== */
+
+.bar-wrapper {
+    min-height: 100vh;
+    background: #eef6f4;
+    display: flex;
+    flex-direction: column;
+}
+
+.bar-main {
+    flex: 1;
+    padding: 40px 24px 60px;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* Header */
+.bar-page-header {
+    margin-bottom: 32px;
+}
+
+.bar-page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #025e47;
+    margin: 0 0 8px 0;
+    padding-left: 16px;
+    border-left: 6px solid #00a279;
+}
+
+.bar-page-subtitle {
+    font-size: 0.95rem;
+    color: #4b5563;
+    margin: 0;
+    padding-left: 22px;
+}
+
+/* Feedback messages */
+.bar-message {
+    padding: 24px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    text-align: center;
+    color: #4b5563;
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.bar-error { color: #b91c1c; background: #fee2e2; }
+
+/* Grid & Cards */
+.bar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.bar-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    border: 1px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.bar-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    border-color: #00a279;
+}
+
+.bar-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4px;
+}
+
+.bar-card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+}
+
+.bar-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: #eef6f4;
+    color: #00a279;
+}
+
+.bar-breed {
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin: 0 0 16px 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.bar-pet-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.bar-pet-name {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bar-requester-info {
+    background: #f9fafb;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.bar-requester-label {
+    font-size: 0.8rem;
+    color: #6b7280;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.bar-requester-details p {
+    margin: 0 0 4px 0;
+    font-size: 0.95rem;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bar-requested-date {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin: 0 0 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Actions */
+.bar-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.bar-btn {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.bar-btn-primary {
+    background: #00a279;
+    color: #fff;
+}
+
+.bar-btn-primary:hover {
+    background: #00886a;
+}
+
+.bar-btn-secondary {
+    background: transparent;
+    border: 2px solid #e5e7eb;
+    color: #4b5563;
+}
+
+.bar-btn-secondary:hover {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+}
+
+.bar-btn-danger {
+    background: #dc2626;
+    color: #fff;
+    border: 1.5px solid #dc2626;
+}
+
+.bar-btn-danger:hover {
+    background: #b91c1c;
+    border-color: #b91c1c;
+}

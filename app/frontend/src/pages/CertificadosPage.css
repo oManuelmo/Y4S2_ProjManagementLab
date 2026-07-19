@@ -1,0 +1,376 @@
+/* ==========================================
+   CertificadosPage — Premium UI
+   ========================================== */
+
+.cp-wrapper {
+    min-height: 100vh;
+    background: #eef6f4;
+    display: flex;
+    flex-direction: column;
+}
+
+.cp-main {
+    flex: 1;
+    padding: 40px 24px 60px;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* ── Title row ──────────────────────────────────────────────── */
+.cp-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.cp-page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #025e47;
+    margin: 0;
+    padding-left: 16px;
+    border-left: 6px solid #00a279;
+    line-height: 1.2;
+}
+
+.cp-add-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    background: #00a279;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+
+.cp-add-btn:hover {
+    background: #00886a;
+}
+
+/* ── Feedback states ──────────────────────────────────────── */
+.cp-loading {
+    padding: 14px 18px;
+    border-radius: 8px;
+    background: #d4f0e8;
+    color: #025e47;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+}
+
+.cp-error {
+    padding: 14px 18px;
+    border-radius: 8px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+}
+
+.cp-submit-message {
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cp-submit-message.success {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.cp-submit-message.error {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+/* ── Empty state ──────────────────────────────────────────── */
+.cp-empty {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+    padding: 56px 32px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.cp-empty p {
+    color: #6b7280;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.cp-empty-hint {
+    font-size: 0.85rem !important;
+    color: #9ca3af !important;
+}
+
+/* ── Certificate list ─────────────────────────────────────── */
+.cp-cert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cp-cert-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px 24px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.cp-cert-card:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    border-color: #d1d5db;
+}
+
+.cp-cert-icon-col {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #f0fdf9;
+    border: 1px solid #b2dfd4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cp-cert-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.cp-cert-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #1f2937;
+    margin-bottom: 2px;
+}
+
+.cp-cert-desc {
+    font-size: 0.88rem;
+    color: #6b7280;
+    line-height: 1.5;
+    margin: 0 0 8px 0;
+}
+
+.cp-cert-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.cp-cert-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    color: #9ca3af;
+}
+
+.cp-cert-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #00a279;
+    text-decoration: none;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: #f0fdf9;
+    border: 1px solid #b2dfd4;
+    transition: all 0.2s;
+}
+
+.cp-cert-download:hover {
+    background: #dcfce7;
+    border-color: #00a279;
+}
+
+/* ── Add Certificate Form ─────────────────────────────────── */
+.cp-add-form-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+    padding: 28px;
+    margin-bottom: 24px;
+    border: 1.5px solid #b2dfd4;
+}
+
+.cp-add-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.cp-add-form-header h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #025e47;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cp-add-form-close {
+    background: none;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    transition: all 0.15s;
+}
+
+.cp-add-form-close:hover {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+.cp-add-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.cp-add-form-full {
+    grid-column: 1 / -1;
+}
+
+.cp-add-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cp-add-form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+.cp-add-form-group input[type="text"] {
+    padding: 10px 14px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #1f2937;
+    transition: border-color 0.2s;
+    font-family: inherit;
+}
+
+.cp-add-form-group input[type="text"]:focus {
+    outline: none;
+    border-color: #00a279;
+    box-shadow: 0 0 0 3px rgba(0, 162, 121, 0.15);
+}
+
+.cp-file-input {
+    font-size: 0.85rem;
+    margin-top: 2px;
+}
+
+.cp-file-selected {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: #059669;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.cp-add-form-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.cp-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    background: #00a279;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.cp-submit-btn:hover:not(:disabled) {
+    background: #00886a;
+}
+
+.cp-submit-btn:disabled {
+    background: #d1d5db;
+    color: #6b7280;
+    cursor: not-allowed;
+}
+
+.cp-cancel-btn {
+    padding: 10px 20px;
+    background: transparent;
+    color: #6b7280;
+    border: 1.5px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.cp-cancel-btn:hover:not(:disabled) {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 680px) {
+    .cp-add-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cp-cert-card {
+        padding: 16px;
+    }
+
+    .cp-title-row {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}

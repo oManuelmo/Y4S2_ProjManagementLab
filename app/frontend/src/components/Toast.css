@@ -1,0 +1,163 @@
+.toast-stack {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 2000;
+    max-width: 360px;
+    width: calc(100vw - 48px);
+    height: fit-content;      /* ← don't stretch to fill parent height */
+    align-items: flex-end;    /* ← prevent toasts from stretching full width */
+    pointer-events: none;     /* ← let clicks pass through the invisible stack area */
+}
+
+.toast {
+    pointer-events: all;      /* ← but toasts themselves are still clickable */
+    height: fit-content;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    border: 1px solid transparent;
+    border-left-width: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+    animation: toast-in 0.25s ease;
+}
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.toast--success {
+    border-color: #d1fae5;
+    border-left-color: #00a279;
+}
+
+.toast--error {
+    border-color: #fecaca;
+    border-left-color: #dc2626;
+}
+
+.toast-icon {
+    font-size: 1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.toast--success .toast-icon { color: #00a279; }
+.toast--error   .toast-icon { color: #dc2626; }
+
+.toast-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.toast-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.toast--success .toast-title { color: #025e47; }
+.toast--error   .toast-title { color: #7f1d1d; }
+
+.toast-msg {
+    margin: 4px 0 0;
+    font-size: 1rem;
+    color: #4b5563;
+    line-height: 1.4;
+}
+
+.toast-close {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    color: #9ca3af;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    transition: color 0.15s;
+}
+
+.toast-close:hover { color: #4b5563; }
+
+.toast-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+    padding: 24px;
+}
+
+.toast-confirm {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px 24px 20px;
+    width: 100%;
+    max-width: 360px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.toast-confirm-title {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #025e47;
+}
+
+.toast-confirm-message {
+    margin: 0 0 24px;
+    font-size: 0.9rem;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+.toast-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.toast-confirm-cancel {
+    padding: 9px 18px;
+    border-radius: 8px;
+    border: 2px solid #e5e7eb;
+    background: transparent;
+    color: #ff3718;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.toast-confirm-cancel:hover {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+}
+
+.toast-confirm-ok {
+    padding: 9px 18px;
+    border-radius: 8px;
+    border: none;
+    background: #139145;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.toast-confirm-ok:hover {
+    background: #b91c1c;
+}

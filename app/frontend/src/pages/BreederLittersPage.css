@@ -1,0 +1,305 @@
+/* ==========================================
+   BreederLittersPage — styled to match design
+   ========================================== */
+
+/* Page wrapper */
+.blp-wrapper {
+    min-height: 100vh;
+    background: #eef6f4;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Main content area */
+.blp-main {
+    flex: 1;
+    padding: 40px 24px 60px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* ---- Page Header ---- */
+.blp-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.blp-page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #025e47;
+    margin: 0;
+    padding-left: 16px;
+    border-left: 6px solid #00a279;
+    line-height: 1.2;
+}
+
+.blp-header-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.blp-btn-secondary {
+    padding: 9px 20px;
+    border-radius: 8px;
+    border: 2px solid #025e47;
+    background: transparent;
+    color: #025e47;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.blp-btn-secondary:hover {
+    background: #025e47;
+    color: #fff;
+}
+
+.blp-btn-primary {
+    padding: 9px 20px;
+    border-radius: 8px;
+    border: none;
+    background: #00a279;
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.blp-btn-primary:hover {
+    background: #00886a;
+}
+
+/* ---- Status / feedback ---- */
+.blp-loading,
+.blp-error {
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+}
+
+.blp-loading {
+    color: #025e47;
+    background: #d4f0e8;
+}
+
+.blp-error {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+/* ---- Empty state ---- */
+.blp-empty {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+    padding: 56px 32px;
+    text-align: center;
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+/* ---- Litter list ---- */
+.blp-litters-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ---- Litter Card ---- */
+.blp-litter-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+    padding: 28px 28px 20px;
+}
+
+/* Card top row */
+.blp-litter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.blp-litter-meta h3 {
+    font-size: 1.4rem; /* Increased from 1.15rem */
+    font-weight: 700;
+    color: #025e47;
+    margin: 0 0 4px 0;
+}
+
+.blp-litter-meta p {
+    font-size: 0.95rem; /* Increased from 0.85rem */
+    color: #6b7280;
+    margin: 0;
+}
+
+.blp-litter-parents {
+    text-align: right;
+}
+
+.blp-litter-parents p {
+    font-size: 0.95rem; /* Increased from 0.85rem */
+    color: #4b5563;
+    margin: 2px 0;
+}
+
+.blp-litter-parents span {
+    font-weight: 600;
+    color: #374151;
+}
+
+/* ---- Puppies section ---- */
+.blp-puppies-heading {
+    font-size: 1.1rem; /* Increased from 0.95rem */
+    font-weight: 700;
+    color: #025e47;
+    margin: 0 0 14px 0;
+}
+
+.blp-puppies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+@media (max-width: 900px) {
+    .blp-puppies-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .blp-puppies-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---- Puppy Card ---- */
+.blp-puppy-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.blp-puppy-card:hover {
+    border-color: #00a279;
+    box-shadow: 0 2px 8px rgba(0, 162, 121, 0.12);
+}
+
+.blp-puppy-photo {
+    width: 48px; /* Slightly adjusted to balance larger text */
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    margin-right: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+.blp-puppy-info p:first-child {
+    font-size: 1.05rem; /* Increased from 0.92rem */
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0 0 2px 0;
+}
+
+.blp-puppy-gender {
+    font-size: 0.875rem; /* Increased from 0.8rem */
+    color: #6b7280;
+    margin: 0 0 4px 0 !important;
+}
+
+.blp-puppy-code {
+    font-size: 0.82rem; /* Increased from 0.75rem */
+    color: #00a279;
+    margin: 0 !important;
+    font-family: monospace;
+}
+
+/* ---- Status badges ---- */
+.blp-badge {
+    padding: 4px 12px; /* Adjusted padding for better text containment */
+    border-radius: 20px;
+    font-size: 0.8rem; /* Increased from 0.72rem */
+    font-weight: 700;
+    white-space: nowrap;
+    margin-top: 2px;
+}
+
+.blp-badge-available {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.blp-badge-reserved {
+    background: #fef9c3;
+    color: #92400e;
+}
+
+.blp-badge-sold {
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+
+/* ---- Card footer actions ---- */
+.blp-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #f3f4f6;
+}
+
+.blp-btn-outline {
+    padding: 8px 20px;
+    border-radius: 6px;
+    border: 1.5px solid #025e47;
+    background: transparent;
+    color: #025e47;
+    font-size: 0.9rem; /* Increased from 0.82rem */
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.blp-btn-outline:hover {
+    background: #eef6f3;
+}
+
+.blp-btn-filled {
+    padding: 8px 20px;
+    border-radius: 6px;
+    border: none;
+    background: #025e47;
+    color: #fff;
+    font-size: 0.9rem; /* Increased from 0.82rem */
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.blp-btn-filled:hover {
+    background: #014636;
+}

@@ -1,0 +1,62 @@
+.coupons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem;
+}
+
+.coupon-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: box-shadow 0.2s;
+}
+
+.coupon-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.coupon-code {
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: #05650a;
+    background: #e8f5e9;
+    padding: 0.3em 0.7em;
+    border-radius: 5px;
+    margin-bottom: 0.7em;
+    letter-spacing: 0.05em;
+    align-self: flex-end;
+}
+
+.coupon-content {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: #555;
+}
+
+.coupon-date {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.coupon-status {
+    margin-top: 0.5em;
+    font-size: 0.95em;
+    font-weight: 600;
+    padding: 0.2em 0.7em;
+    border-radius: 5px;
+    display: inline-block;
+}
+.coupon-status.unused {
+    background: #e3fbe3;
+    color: #05650a;
+}
+.coupon-status.used {
+    background: #ffeaea;
+    color: #b71c1c;
+}

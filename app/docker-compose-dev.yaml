@@ -1,0 +1,86 @@
+services:
+  backend:
+    ports:
+      - "8000:8000"
+    container_name: wannapet-backend
+    hostname: wannapet-backend
+    restart: always
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./backend:/app
+      - backend_uploads:/app/uploads
+    depends_on:
+      - db
+      # db:
+      #   condition: service_healthy
+    networks:
+      - wannapet
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=wannapet-db
+      - DB_PORT=5432
+      - DB_USER=wannapet
+      - DB_PASSWORD=1234
+      - DB_NAME=wannapet
+      - APP_HOST=localhost:3000
+      - JWT_SECRET=bdb892973aa43bf0ef032747ddc2a2db
+      - JWT_ALGORITHM=HS256
+    command: bash -c "mkdir -p /app/uploads/recognitions && cd /app && pip install . && fastapi dev --host 0.0.0.0 --port=8000 --reload"
+
+  db:
+    container_name: wannapet-db
+    hostname: wannapet-db
+    image: postgres:18
+    restart: always
+    ports:
+      - "5432:5432" # Allow database access outside containers (only in development) 
+    environment:
+      - POSTGRES_USER=wannapet
+      - POSTGRES_PASSWORD=1234
+      - POSTGRES_DB=wannapet
+    volumes:
+      - ./database:/docker-entrypoint-initdb.d
+    networks:
+      - wannapet
+    
+  frontend:
+    container_name: wannapet-frontend
+    hostname: wannapet-frontend
+    restart: always
+    image: node:25
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - CHOKIDAR_INTERVAL=1000
+      - WATCHPACK_POLLING=true
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+    networks:
+      - wannapet
+    command: bash -c "cd /app && npm install && npm run dev"
+
+  nginx:
+    container_name: wannapet-nginx
+    hostname: wannapet-nginx
+    image: nginx:latest
+    ports:
+      - "3000:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - frontend
+      - backend
+    restart: always
+    networks:
+      - wannapet
+
+networks:
+  wannapet:
+    driver: bridge
+
+volumes:
+  backend_uploads:

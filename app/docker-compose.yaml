@@ -1,0 +1,75 @@
+services:
+  backend:
+    container_name: wannapet-backend
+    hostname: wannapet-backend
+    restart: always
+    build: ./backend
+    depends_on:
+      - db
+      # db:
+      #   condition: service_healthy
+    networks:
+      - wannapet
+    environment:
+      - DB_HOST=wannapet-db
+      - DB_PORT=5432
+      - DB_USER=wannapet
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=wannapet
+      - APP_HOST=localhost:3000 # TODO: Change for app domain   in the future (ex: wannapet.com)
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_ALGORITHM=${JWT_ALGORITHM}
+    volumes:
+      - backend_uploads:/app/uploads
+
+  db:
+    container_name: wannapet-db
+    hostname: wannapet-db
+    restart: always
+    image: postgres:18
+    environment:
+      - POSTGRES_USER=wannapet
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=wannapet
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./database:/docker-entrypoint-initdb.d # TODO: Test this (not sure if it is going to work when having the other volume)
+    networks:
+      - wannapet
+    
+  frontend:
+    container_name: wannapet-frontend
+    hostname: wannapet-frontend
+    restart: always
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    depends_on:
+      - backend
+    networks:
+      - wannapet
+
+  nginx:
+    container_name: wannapet-nginx
+    hostname: wannapet-nginx
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - frontend
+      - backend
+    restart: always
+    networks:
+      - wannapet
+
+volumes:
+  postgres_data:
+  backend_uploads:
+
+networks:
+  wannapet:
+    driver: bridge
